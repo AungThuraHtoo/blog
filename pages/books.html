@@ -7,294 +7,6 @@
   <title>Books by Year — Thurahtoo</title>
   <link rel="icon" type="image/png" href="../img/Thura_Logo.png" />
   <link rel="stylesheet" href="../css/style.css">
-  <style>
-    /* ─── Year Nav Sidebar ───────────────────── */
-    .books-layout {
-      display: grid;
-      grid-template-columns: 160px 1fr;
-      gap: 4rem;
-      align-items: start;
-      padding-block: clamp(3rem, 6vw, 5rem);
-    }
-
-    .year-nav {
-      position: sticky;
-      top: 5rem;
-    }
-
-    .year-nav-label {
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 1rem;
-    }
-
-    .year-nav-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .year-nav-list a {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-family: var(--font-display);
-      font-size: 1.4rem;
-      letter-spacing: 0.04em;
-      color: var(--muted);
-      padding: 0.35rem 0.6rem;
-      border-left: 2px solid transparent;
-      transition: color 0.2s, border-color 0.2s;
-    }
-
-    .year-nav-list a:hover,
-    .year-nav-list a.active {
-      color: var(--ink);
-      border-left-color: var(--accent);
-    }
-
-    .year-nav-list a .yr-count {
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    /* ─── Year Block ─────────────────────────── */
-    .year-block {
-      margin-bottom: clamp(3rem, 6vw, 5rem);
-      scroll-margin-top: 5rem;
-    }
-
-    .year-heading {
-      display: flex;
-      align-items: baseline;
-      gap: 1.5rem;
-      margin-bottom: 2rem;
-      padding-bottom: 1rem;
-      border-bottom: 2px solid var(--ink);
-    }
-
-    .year-heading h2 {
-      font-family: var(--font-display);
-      font-size: clamp(3rem, 7vw, 6rem);
-      line-height: 1;
-      letter-spacing: 0.02em;
-      color: var(--ink);
-    }
-
-    .year-heading .year-total {
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    /* ─── Book Row ───────────────────────────── */
-    .book-list {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5px;
-      background: var(--border);
-      border: 1.5px solid var(--border);
-    }
-
-    .book-row {
-      display: grid;
-      grid-template-columns: 2.5rem 1fr auto;
-      align-items: center;
-      gap: 1.5rem;
-      background: var(--white);
-      padding: 1.4rem 1.8rem;
-      transition: background 0.2s;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .book-row::before {
-      content: '';
-      position: absolute; top: 0; left: 0;
-      width: 3px; height: 0;
-      background: var(--accent);
-      transition: height 0.3s ease;
-    }
-
-    .book-row:hover { background: var(--cream); }
-    .book-row:hover::before { height: 100%; }
-
-    .book-num {
-      font-family: var(--font-mono);
-      font-size: 0.65rem;
-      color: var(--muted);
-      text-align: right;
-    }
-
-    .book-info { min-width: 0; }
-
-    .book-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
-      letter-spacing: 0.02em;
-      color: var(--ink);
-      line-height: 1.1;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .book-author {
-      font-style: italic;
-      font-size: 0.95rem;
-      color: var(--muted);
-      margin-top: 0.2rem;
-    }
-
-    .book-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 0.4rem;
-      flex-shrink: 0;
-    }
-
-    .book-rating {
-      color: var(--accent);
-      font-size: 0.85rem;
-      letter-spacing: 2px;
-    }
-
-    .book-genre {
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .book-pdf {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent);
-      padding: 0.3rem 0.7rem;
-      border: 1px solid var(--accent);
-      transition: background 0.2s, color 0.2s;
-      margin-top: 0.3rem;
-    }
-
-    .book-pdf:hover {
-      background: var(--accent);
-      color: var(--white);
-    }
-
-    .book-pdf svg {
-      width: 10px; height: 10px;
-      flex-shrink: 0;
-    }
-
-    /* no PDF yet — greyed out placeholder */
-    .book-pdf.no-pdf {
-      color: var(--border);
-      border-color: var(--border);
-      pointer-events: none;
-    }
-
-    /* ─── Year Stats Bar ─────────────────────── */
-    .year-stats {
-      display: flex;
-      gap: 2rem;
-      flex-wrap: wrap;
-      margin-top: 1rem;
-      padding: 1rem 1.8rem;
-      background: var(--cream);
-      border: 1.5px solid var(--border);
-      border-top: none;
-    }
-
-    .year-stat {
-      display: flex;
-      align-items: baseline;
-      gap: 0.5rem;
-    }
-
-    .year-stat-num {
-      font-family: var(--font-display);
-      font-size: 1.6rem;
-      color: var(--accent);
-      line-height: 1;
-    }
-
-    .year-stat-label {
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    /* ─── Responsive ─────────────────────────── */
-    @media (max-width: 768px) {
-      .books-layout {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
-
-      .year-nav {
-        position: static;
-        display: flex;
-        gap: 0.5rem;
-        flex-wrap: wrap;
-      }
-
-      .year-nav-label { display: none; }
-
-      .year-nav-list {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 0.4rem;
-      }
-
-      .year-nav-list a {
-        border-left: none;
-        border-bottom: 2px solid transparent;
-        font-size: 1.1rem;
-        padding: 0.3rem 0.6rem;
-      }
-
-      .year-nav-list a:hover,
-      .year-nav-list a.active {
-        border-left-color: transparent;
-        border-bottom-color: var(--accent);
-      }
-
-      .year-nav-list a .yr-count { display: none; }
-
-      .book-row {
-        grid-template-columns: 1.8rem 1fr;
-        grid-template-rows: auto auto;
-        padding: 1.2rem;
-      }
-
-      .book-right {
-        grid-column: 2;
-        flex-direction: row;
-        align-items: center;
-        justify-content: flex-start;
-        flex-wrap: wrap;
-        gap: 0.6rem;
-        margin-top: 0.5rem;
-      }
-    }
-  </style>
 </head>
 <body>
 
@@ -333,7 +45,7 @@
           <li><a href="#y2026">2026 <span class="yr-count">8</span></a></li>
           <li><a href="#y2025">2025 <span class="yr-count">8</span></a></li>
           <li><a href="#y2024">2024 <span class="yr-count">5</span></a></li>
-          <li><a href="#y2023">2022 <span class="yr-count">6</span></a></li>
+          <li><a href="#y2022">2022 <span class="yr-count">6</span></a></li>
           <!-- Add more years here as you go back -->
         </ul>
       </aside>
@@ -348,6 +60,21 @@
           <div class="year-heading">
             <h2>2026</h2>
             <span class="year-total">8 books</span>
+          </div>
+
+          <div class="year-stats">
+            <div class="year-stat">
+              <span class="year-stat-num" data-stat="books">8</span>
+              <span class="year-stat-label">Books read</span>
+            </div>
+            <div class="year-stat">
+              <span class="year-stat-num" data-stat="pages">3,441</span>
+              <span class="year-stat-label">Pages read</span>
+            </div>
+            <div class="year-stat">
+              <span class="year-stat-num" data-stat="rating">4.4<small>★</small></span>
+              <span class="year-stat-label">Average rating</span>
+            </div>
           </div>
 
           <div class="book-list">
@@ -507,20 +234,6 @@
           </div>
 
           <!-- Year stats bar -->
-          <div class="year-stats">
-            <div class="year-stat">
-              <span class="year-stat-num">8</span>
-              <span class="year-stat-label">Books read</span>
-            </div>
-            <div class="year-stat">
-              <span class="year-stat-num">4.4</span>
-              <span class="year-stat-label">Avg rating</span>
-            </div>
-            <div class="year-stat">
-              <span class="year-stat-num">3,441</span>
-              <span class="year-stat-label">Pages read</span>
-            </div>
-          </div>
         </div>
 
 
@@ -532,6 +245,21 @@
           <div class="year-heading">
             <h2>2025</h2>
             <span class="year-total">8 books</span>
+          </div>
+
+          <div class="year-stats">
+            <div class="year-stat">
+              <span class="year-stat-num" data-stat="books">8</span>
+              <span class="year-stat-label">Books read</span>
+            </div>
+            <div class="year-stat">
+              <span class="year-stat-num" data-stat="pages">2,585</span>
+              <span class="year-stat-label">Pages read</span>
+            </div>
+            <div class="year-stat">
+              <span class="year-stat-num" data-stat="rating">4.9<small>★</small></span>
+              <span class="year-stat-label">Average rating</span>
+            </div>
           </div>
 
           <div class="book-list">
@@ -691,20 +419,6 @@
           </div>
 
           <!-- Year stats bar -->
-          <div class="year-stats">
-            <div class="year-stat">
-              <span class="year-stat-num">8</span>
-              <span class="year-stat-label">Books read</span>
-            </div>
-            <div class="year-stat">
-              <span class="year-stat-num">4.9</span>
-              <span class="year-stat-label">Avg rating</span>
-            </div>
-            <div class="year-stat">
-              <span class="year-stat-num">2,585</span>
-              <span class="year-stat-label">Pages read</span>
-            </div>
-          </div>
         </div>
 
 
@@ -715,6 +429,21 @@
           <div class="year-heading">
             <h2>2024</h2>
             <span class="year-total">5 books</span>
+          </div>
+
+          <div class="year-stats">
+            <div class="year-stat">
+              <span class="year-stat-num" data-stat="books">5</span>
+              <span class="year-stat-label">Books read</span>
+            </div>
+            <div class="year-stat">
+              <span class="year-stat-num" data-stat="pages">1,919</span>
+              <span class="year-stat-label">Pages read</span>
+            </div>
+            <div class="year-stat">
+              <span class="year-stat-num" data-stat="rating">4.6<small>★</small></span>
+              <span class="year-stat-label">Average rating</span>
+            </div>
           </div>
 
           <div class="book-list">
@@ -811,31 +540,31 @@
 
 
           </div>
-
-          <div class="year-stats">
-            <div class="year-stat">
-              <span class="year-stat-num">5</span>
-              <span class="year-stat-label">Books read</span>
-            </div>
-            <div class="year-stat">
-              <span class="year-stat-num">4.6</span>
-              <span class="year-stat-label">Avg rating</span>
-            </div>
-            <div class="year-stat">
-              <span class="year-stat-num">1,919</span>
-              <span class="year-stat-label">Pages read</span>
-            </div>
-          </div>
         </div>
 
 
         <!-- ═══════════════════════════════════
              2022
         ════════════════════════════════════ -->
-        <div class="year-block" id="y2023">
+        <div class="year-block" id="y2022">
           <div class="year-heading">
             <h2>2022</h2>
             <span class="year-total">6 books</span>
+          </div>
+
+          <div class="year-stats">
+            <div class="year-stat">
+              <span class="year-stat-num" data-stat="books">6</span>
+              <span class="year-stat-label">Books read</span>
+            </div>
+            <div class="year-stat">
+              <span class="year-stat-num" data-stat="pages">2,978</span>
+              <span class="year-stat-label">Pages read</span>
+            </div>
+            <div class="year-stat">
+              <span class="year-stat-num" data-stat="rating">4.3<small>★</small></span>
+              <span class="year-stat-label">Average rating</span>
+            </div>
           </div>
 
           <div class="book-list">
@@ -950,21 +679,6 @@
 
 
           </div>
-
-          <div class="year-stats">
-            <div class="year-stat">
-              <span class="year-stat-num">6</span>
-              <span class="year-stat-label">Books read</span>
-            </div>
-            <div class="year-stat">
-              <span class="year-stat-num">4.3</span>
-              <span class="year-stat-label">Avg rating</span>
-            </div>
-            <div class="year-stat">
-              <span class="year-stat-num">2,978</span>
-              <span class="year-stat-label">Pages read</span>
-            </div>
-          </div>
         </div>
 
 
@@ -1017,6 +731,28 @@
     }, { rootMargin: '-30% 0px -60% 0px' });
 
     blocks.forEach(b => observer.observe(b));
+
+    // Work out each year's numbers from its book rows, so they stay right when you add a book
+    blocks.forEach(block => {
+      const rows   = [...block.querySelectorAll('.book-row')];
+      const pages  = rows.reduce((sum, row) => {
+        const m = (row.querySelector('.book-genre')?.textContent || '').match(/([\d,]+)\s*pp/);
+        return sum + (m ? parseInt(m[1].replace(/,/g, ''), 10) : 0);
+      }, 0);
+      const rated  = rows.map(r => (r.querySelector('.book-rating')?.textContent.match(/★/g) || []).length).filter(n => n > 0);
+      const avg    = rated.length ? rated.reduce((a, b) => a + b, 0) / rated.length : 0;
+      const set    = (key, html) => { const el = block.querySelector(`[data-stat="${key}"]`); if (el) el.innerHTML = html; };
+
+      set('books',  rows.length);
+      set('pages',  pages.toLocaleString('en-US'));
+      set('rating', avg ? avg.toFixed(1) + '<small>★</small>' : '–');
+
+      const total = block.querySelector('.year-total');
+      if (total) total.textContent = rows.length + (rows.length === 1 ? ' book' : ' books');
+      const navCount = document.querySelector(`.year-nav-list a[href="#${block.id}"] .yr-count`);
+      if (navCount) navCount.textContent = rows.length;
+    });
+
   </script>
 </body>
 </html>
