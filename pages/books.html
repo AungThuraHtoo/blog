@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="../img/Thura_Logo.png" />
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="page-books" data-page="books">
 
   <!-- ─── Header ─────────────────────────── -->
   <header>
@@ -26,11 +26,17 @@
     </nav>
   </header>
 
-  <!-- ─── Page Hero ──────────────────────── -->
-  <div class="page-hero">
+
+
+  <!-- ─── Banner: drawn scene with the giant title ─── -->
+  <div class="page-hero scene scene--books">
+    <div class="scene-layer scene-bg" aria-hidden="true"><svg viewBox="0 0 680 620" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-books" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4a3c"/><stop offset="1" stop-color="#a9b48a"/></linearGradient></defs><rect width="680" height="620" fill="url(#g-books)"/><g fill="#4d6a55" opacity=".6"><path d="M60 620V300l20-60 20 60v320zM160 620V340l16-50 16 50v280zM640 620V280l18-56 18 56v340z"/></g><rect y="380" width="680" height="90" fill="#dfe3cc" opacity=".25"/></svg></div>
+    <h1 class="scene-title">Books</h1>
+    <div class="scene-layer scene-fg" aria-hidden="true"><svg viewBox="0 0 680 620" preserveAspectRatio="xMaxYMax meet"><g stroke="#13201a" stroke-width="2"><rect x="380" y="560" width="260" height="60" fill="#5e2f22"/><rect x="400" y="505" width="220" height="55" fill="#c58a3a"/><rect x="392" y="455" width="236" height="50" fill="#2e4a3a"/><rect x="415" y="400" width="200" height="55" fill="#8a3b2a"/><rect x="405" y="350" width="214" height="50" fill="#d9c79a"/><rect x="425" y="300" width="180" height="50" fill="#3d5f6b"/><rect x="415" y="255" width="196" height="45" fill="#b4552f"/><rect x="435" y="210" width="160" height="45" fill="#20342b"/></g><text x="510" y="380" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="16" fill="#3a2418">Musashi</text><text x="515" y="586" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="15" fill="#f3e3c8">Babel</text><g fill="#13201a"><circle cx="512" cy="168" r="9"/><path d="M498 210q2-30 14-32 14 2 16 32z"/><rect x="482" y="196" width="18" height="12" fill="#f3e3c8" stroke="#13201a" stroke-width="1.5"/></g></svg></div>
+    <div class="scene-shade"></div>
     <div class="container page-hero-inner">
-      <h1>Books</h1>
       <p>Every book I've read, organised by year. Click the summary button to read my notes.</p>
+      <span class="page-hero-info"></span>
     </div>
   </div>
 

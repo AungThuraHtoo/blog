@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="../img/Thura_Logo.png" />
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="page-travel" data-page="travel">
 
   <header>
     <nav class="container">
@@ -25,10 +25,15 @@
     </nav>
   </header>
 
-  <div class="page-hero">
+  <!-- ─── Banner: drawn scene with the giant title ─── -->
+  <div class="page-hero scene scene--travel">
+    <div class="scene-layer scene-bg" aria-hidden="true"><svg viewBox="0 0 680 620" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-travel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46607c"/><stop offset=".7" stop-color="#9fb0bf"/></linearGradient></defs><rect width="680" height="620" fill="url(#g-travel)"/><circle cx="170" cy="250" r="56" fill="#f2c879" opacity=".55"/><ellipse cx="420" cy="300" rx="300" ry="40" fill="#dfe6ec" opacity=".25"/></svg></div>
+    <h1 class="scene-title">Travel</h1>
+    <div class="scene-layer scene-fg" aria-hidden="true"><svg viewBox="0 0 680 620" preserveAspectRatio="xMaxYMax meet"><path fill="#1f2a36" d="M300 620V330l35-48 35 48v-24l48-70 48 70v40l30-40 30 40V220l45-70 45 70v90l30-36 30 36v310z"/><g fill="#f2c879"><rect x="328" y="350" width="8" height="12"/><rect x="408" y="300" width="8" height="12"/><rect x="430" y="300" width="8" height="12"/><rect x="555" y="240" width="8" height="12"/><rect x="580" y="280" width="8" height="12"/><rect x="645" y="320" width="8" height="12"/></g><g fill="none" stroke="#1f2a36" stroke-width="5" stroke-linecap="round"><circle cx="210" cy="560" r="26"/><circle cx="290" cy="560" r="26"/><path d="M210 560l30-46h44l6 46M240 514l-8-14h-14M284 514l-6-12h18"/></g></svg></div>
+    <div class="scene-shade"></div>
     <div class="container page-hero-inner">
-      <h1>Travel</h1>
       <p>Places that rearranged something inside me. Notes from the road, written while the feeling was still fresh.</p>
+      <span class="page-hero-info"></span>
     </div>
   </div>
 
@@ -38,10 +43,10 @@
       <!-- ─── Countries visited ─────────────── -->
       <div class="countries">
         <div class="countries-heading">
-          <h2>Countries visited</h2>
+          <h2>Countries</h2>
           <span class="countries-total">17 countries</span>
         </div>
-      <div class="countries-group">
+      <div class="countries-group region-europe">
         <p class="countries-region">Europe <span>12</span></p>
         <ul class="countries-list">
           <li><button type="button" class="country-chip" data-country="Germany" onclick="filterCountry(this)"><img src="../img/flag/flag_of_germany.webp" alt="">Germany</button></li>
@@ -58,7 +63,7 @@
           <li><button type="button" class="country-chip" data-country="Denmark" onclick="filterCountry(this)"><img src="../img/flag/flag_of_denmark.webp" alt="">Denmark</button></li>
         </ul>
       </div>
-      <div class="countries-group">
+      <div class="countries-group region-southeast-asia">
         <p class="countries-region">Southeast Asia <span>4</span></p>
         <ul class="countries-list">
           <li><button type="button" class="country-chip" data-country="Vietnam" onclick="filterCountry(this)"><img src="../img/flag/flag_of_vietnam.webp" alt="">Vietnam</button></li>
@@ -67,7 +72,7 @@
           <li><button type="button" class="country-chip" data-country="Myanmar" onclick="filterCountry(this)"><img src="../img/flag/flag_of_myanmar.png" alt="">Myanmar</button></li>
         </ul>
       </div>
-      <div class="countries-group">
+      <div class="countries-group region-east-asia">
         <p class="countries-region">East Asia <span>1</span></p>
         <ul class="countries-list">
           <li><button type="button" class="country-chip" data-country="China" onclick="filterCountry(this)"><img src="../img/flag/flag_of_china.webp" alt="">China</button></li>
@@ -82,580 +87,455 @@
         <button class="cat-btn" onclick="filterCards(this, 'europe')">Europe</button>
       </div>
 
-      <div class="cards-grid" id="cards">
+      <div class="cards-grid postcards" id="cards">
 
-        <a href="#" class="card" data-cat="europe"
+        <a href="#" class="card postcard" data-cat="europe"
    data-photos='["../img/travel/Bremen/bremen_1.jpeg","../img/travel/Bremen/bremen_2.jpeg","../img/travel/Bremen/bremen_3.jpeg"]'
    data-excerpt="Two months in Bremen meant the city stopped being a destination and became a routine. Mornings along the Weser, the Town Hall and the Roland statue on the Marktplatz, the golden Böttcherstraße, and the tiny crooked lanes of the Schnoor quarter. Long enough to find a favourite bakery, learn the tram lines, and let the slow northern rhythm settle in."
    data-duration="2 months" data-year="2026"
+   data-title="Bremen, Germany"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Europe</span>
-  <h3 class="card-title">Bremen, Germany
-    <img src="../img/flag/flag_of_germany.webp"
-         alt="Germany"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Two months of Weser walks, Schnoor lanes, and the Town Musicians — long enough for a city to start feeling like home.</p>
-  <div class="card-meta">
-    <span>2 months · 2026</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Europe</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Bremen</span><span class="pc-country"><img src="../img/flag/flag_of_germany.webp" alt="Germany">Germany</span></h3>
+    <p class="card-excerpt">Two months of Weser walks, Schnoor lanes, and the Town Musicians — long enough for a city to start feeling like home.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_germany.webp" alt="">2026</span></span>
+    <span class="pc-postmark">Europe<b>2026</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="europe"
+<a href="#" class="card postcard" data-cat="europe"
    data-photos='["../img/travel/Istanbul/istanbul_1.jpeg","../img/travel/Istanbul/istanbul_2.jpeg","../img/travel/Istanbul/istanbul_3.jpeg"]'
    data-excerpt="Istanbul was only a transit stop, so all I saw of the city was its airport. It sits close to the sea, and between flights I watched the water and the light over the coast through the terminal windows. These photos are all from there — a brief look at Türkiye, and a reason to come back and actually step outside."
    data-duration="Transit" data-year="2026"
+   data-title="Istanbul, Türkiye"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Europe</span>
-  <h3 class="card-title">Istanbul, Türkiye
-    <img src="../img/flag/flag_of_turkey.webp"
-         alt="Türkiye"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">A transit stop at an airport by the sea — a first glimpse of Istanbul from the terminal windows.</p>
-  <div class="card-meta">
-    <span>Transit · 2026</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Europe</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Istanbul</span><span class="pc-country"><img src="../img/flag/flag_of_turkey.webp" alt="Türkiye">Türkiye</span></h3>
+    <p class="card-excerpt">A transit stop at an airport by the sea — a first glimpse of Istanbul from the terminal windows.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_turkey.webp" alt="">2026</span></span>
+    <span class="pc-postmark">Europe<b>2026</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="europe"
+<a href="#" class="card postcard" data-cat="europe"
    data-photos='["../img/travel/Groningen/groningen_1.jpeg","../img/travel/Groningen/groningen_2.jpeg","../img/travel/Groningen/groningen_3.jpeg"]'
    data-excerpt="Groningen is a student city that runs on bicycles. The Martinitoren rising over the Grote Markt, canals lined with houseboats, and streets full of young energy. Compact, easy to wander on foot, and refreshingly relaxed compared to the busier cities further south."
    data-duration="1 day" data-year="2026"
+   data-title="Groningen, Netherlands"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Europe</span>
-  <h3 class="card-title">Groningen, Netherlands
-    <img src="../img/flag/flag_of_the_netherlands.webp"
-         alt="Netherlands"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Bicycles, canals, and the Martinitoren — the Netherlands' lively northern student city.</p>
-  <div class="card-meta">
-    <span>1 day · 2026</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Europe</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Groningen</span><span class="pc-country"><img src="../img/flag/flag_of_the_netherlands.webp" alt="Netherlands">Netherlands</span></h3>
+    <p class="card-excerpt">Bicycles, canals, and the Martinitoren — the Netherlands' lively northern student city.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_the_netherlands.webp" alt="">2026</span></span>
+    <span class="pc-postmark">Europe<b>2026</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="europe"
+<a href="#" class="card postcard" data-cat="europe"
    data-photos='["../img/travel/Paris/paris_1.jpeg","../img/travel/Paris/paris_2.jpeg","../img/travel/Paris/paris_3.jpeg"]'
    data-excerpt="A single day in Paris is a sprint through postcards: the Eiffel Tower, the Seine and its bridges, grand boulevards and their cafés. Even rushed, the city has a way of making ordinary moments — a croissant, a riverbank, a street corner — feel cinematic."
    data-duration="1 day" data-year="2026"
+   data-title="Paris, France"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Europe</span>
-  <h3 class="card-title">Paris, France
-    <img src="../img/flag/flag_of_france.webp"
-         alt="France"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">A one-day sprint through postcards — the Eiffel Tower, the Seine, and cafés on every corner.</p>
-  <div class="card-meta">
-    <span>1 day · 2026</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Europe</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Paris</span><span class="pc-country"><img src="../img/flag/flag_of_france.webp" alt="France">France</span></h3>
+    <p class="card-excerpt">A one-day sprint through postcards — the Eiffel Tower, the Seine, and cafés on every corner.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_france.webp" alt="">2026</span></span>
+    <span class="pc-postmark">Europe<b>2026</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="europe"
+<a href="#" class="card postcard" data-cat="europe"
    data-photos='["../img/travel/Brussels/brussels_1.jpeg"]'
    data-excerpt="I only passed through Belgium on the bus, watching it go by from the window. The one sight that stayed with me was an old nuclear plant, with soft light falling over it. A strange and quietly beautiful scene, and the only photo I took there."
    data-duration="On the bus" data-year="2026"
+   data-title="Belgium"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Europe</span>
-  <h3 class="card-title">Belgium
-    <img src="../img/flag/flag_of_belgium.webp"
-         alt="Belgium"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Seen from a bus window — an old nuclear plant.</p>
-  <div class="card-meta">
-    <span>On the bus · 2026</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Europe</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Belgium</span><span class="pc-country"><img src="../img/flag/flag_of_belgium.webp" alt="Belgium"></span></h3>
+    <p class="card-excerpt">Seen from a bus window — an old nuclear plant.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_belgium.webp" alt="">2026</span></span>
+    <span class="pc-postmark">Europe<b>2026</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="europe"
+<a href="#" class="card postcard" data-cat="europe"
    data-photos='["../img/travel/Zakopane/zakopane_1.jpeg","../img/travel/Zakopane/zakopane_2.jpeg","../img/travel/Zakopane/zakopane_3.jpeg"]'
    data-excerpt="Zakopane sits at the foot of the Tatra Mountains, Poland&#x27;s winter capital. Wooden highlander houses, the bustling Krupówki street, smoked oscypek cheese from roadside stalls, and wide mountain views from Gubałówka hill. A fresh-air escape with a culture all its own."
    data-duration="1 day" data-year="2026"
+   data-title="Zakopane, Poland"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Europe</span>
-  <h3 class="card-title">Zakopane, Poland
-    <img src="../img/flag/flag_of_poland.webp"
-         alt="Poland"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Tatra peaks, wooden highlander houses, and smoked oscypek cheese in Poland's mountain town.</p>
-  <div class="card-meta">
-    <span>1 day · 2026</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Europe</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Zakopane</span><span class="pc-country"><img src="../img/flag/flag_of_poland.webp" alt="Poland">Poland</span></h3>
+    <p class="card-excerpt">Tatra peaks, wooden highlander houses, and smoked oscypek cheese in Poland's mountain town.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_poland.webp" alt="">2026</span></span>
+    <span class="pc-postmark">Europe<b>2026</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="europe"
+<a href="#" class="card postcard" data-cat="europe"
    data-photos='["../img/travel/Luxembourg/luxembourg_1.jpeg","../img/travel/Luxembourg/luxembourg_2.jpeg","../img/travel/Luxembourg/luxembourg_3.jpeg"]'
    data-excerpt="Luxembourg City is built on cliffs and gorges, with the old town perched high above the green Grund valley. Walking the Chemin de la Corniche — often called the most beautiful balcony in Europe — and looking down at the old fortifications and the river shows why this tiny capital is a UNESCO World Heritage site."
    data-duration="1 day" data-year="2026"
+   data-title="Luxembourg, Luxembourg"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Europe</span>
-  <h3 class="card-title">Luxembourg, Luxembourg
-    <img src="../img/flag/flag_of_luxembourg.webp"
-         alt="Luxembourg"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Cliffs, fortifications, and the green Grund valley in one of Europe's smallest capitals.</p>
-  <div class="card-meta">
-    <span>1 day · 2026</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Europe</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Luxembourg</span><span class="pc-country"><img src="../img/flag/flag_of_luxembourg.webp" alt="Luxembourg">Luxembourg</span></h3>
+    <p class="card-excerpt">Cliffs, fortifications, and the green Grund valley in one of Europe's smallest capitals.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_luxembourg.webp" alt="">2026</span></span>
+    <span class="pc-postmark">Europe<b>2026</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="europe"
+<a href="#" class="card postcard" data-cat="europe"
    data-photos='["../img/travel/Milan/milan_1.jpeg","../img/travel/Milan/milan_2.jpeg","../img/travel/Milan/milan_3.jpeg"]'
    data-excerpt="Milan is style and history side by side. The white marble spires of the Duomo, the glass-domed Galleria Vittorio Emanuele II, and the confident pace of Italy&#x27;s fashion capital. A quick espresso standing at the bar, a stroll through the centre, and a city that moves fast but always looks good doing it."
    data-duration="1 day" data-year="2026"
+   data-title="Milan, Italy"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Europe</span>
-  <h3 class="card-title">Milan, Italy
-    <img src="../img/flag/flag_of_italy.webp"
-         alt="Italy"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Marble spires, a glass-domed galleria, and espresso at the bar in Italy's capital of style.</p>
-  <div class="card-meta">
-    <span>1 day · 2026</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Europe</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Milan</span><span class="pc-country"><img src="../img/flag/flag_of_italy.webp" alt="Italy">Italy</span></h3>
+    <p class="card-excerpt">Marble spires, a glass-domed galleria, and espresso at the bar in Italy's capital of style.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_italy.webp" alt="">2026</span></span>
+    <span class="pc-postmark">Europe<b>2026</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="europe"
+<a href="#" class="card postcard" data-cat="europe"
    data-photos='["../img/travel/Lauterbrunnen/lauterbrunnen_1.jpeg","../img/travel/Lauterbrunnen/lauterbrunnen_2.jpeg","../img/travel/Lauterbrunnen/lauterbrunnen_3.jpeg"]'
    data-excerpt="Lauterbrunnen is the valley that looks unreal: sheer rock walls on both sides and Staubbach Falls plunging almost 300 metres right beside the village. Waterfalls everywhere, green alpine meadows, and snow-capped peaks above — a day in the Swiss Alps that felt like stepping into a painting."
    data-duration="1 day" data-year="2026"
+   data-title="Lauterbrunnen, Switzerland"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Europe</span>
-  <h3 class="card-title">Lauterbrunnen, Switzerland
-    <img src="../img/flag/flag_of_switzerland.webp"
-         alt="Switzerland"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Sheer cliffs, endless waterfalls, and alpine meadows — a Swiss valley that looks like a painting.</p>
-  <div class="card-meta">
-    <span>1 day · 2026</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Europe</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Lauterbrunnen</span><span class="pc-country"><img src="../img/flag/flag_of_switzerland.webp" alt="Switzerland">Switzerland</span></h3>
+    <p class="card-excerpt">Sheer cliffs, endless waterfalls, and alpine meadows — a Swiss valley that looks like a painting.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_switzerland.webp" alt="">2026</span></span>
+    <span class="pc-postmark">Europe<b>2026</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="europe"
+<a href="#" class="card postcard" data-cat="europe"
    data-photos='["../img/travel/Prague/prague_1.jpeg","../img/travel/Prague/prague_2.jpeg","../img/travel/Prague/prague_3.jpeg"]'
    data-excerpt="Prague looks like a fairy tale come to life. The statue-lined Charles Bridge, the Astronomical Clock ticking over Old Town Square, and Prague Castle watching over a sea of red rooftops from the hill. Cobbled lanes and Gothic spires in every direction."
    data-duration="1 day" data-year="2026"
+   data-title="Prague, Czech Republic"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Europe</span>
-  <h3 class="card-title">Prague, Czech Republic
-    <img src="../img/flag/flag_of_the_czech_republic.webp"
-         alt="Czech Republic"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Charles Bridge, the Astronomical Clock, and a sea of red rooftops below the castle.</p>
-  <div class="card-meta">
-    <span>1 day · 2026</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Europe</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Prague</span><span class="pc-country"><img src="../img/flag/flag_of_the_czech_republic.webp" alt="Czech Republic">Czech Republic</span></h3>
+    <p class="card-excerpt">Charles Bridge, the Astronomical Clock, and a sea of red rooftops below the castle.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_the_czech_republic.webp" alt="">2026</span></span>
+    <span class="pc-postmark">Europe<b>2026</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="europe"
+<a href="#" class="card postcard" data-cat="europe"
    data-photos='["../img/travel/Salzburg/salzburg_1.jpeg","../img/travel/Salzburg/salzburg_2.jpeg","../img/travel/Salzburg/salzburg_3.jpeg"]'
    data-excerpt="Salzburg is Mozart&#x27;s birthplace and a city of baroque beauty. Hohensalzburg Fortress crowning the skyline, the Getreidegasse with its wrought-iron shop signs, the flowerbeds of Mirabell Gardens, and the Salzach River flowing through it all with the Alps on the horizon."
    data-duration="1 day" data-year="2026"
+   data-title="Salzburg, Austria"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Europe</span>
-  <h3 class="card-title">Salzburg, Austria
-    <img src="../img/flag/flag_of_austria.webp"
-         alt="Austria"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Mozart, baroque domes, and a hilltop fortress with the Alps on the horizon.</p>
-  <div class="card-meta">
-    <span>1 day · 2026</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Europe</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Salzburg</span><span class="pc-country"><img src="../img/flag/flag_of_austria.webp" alt="Austria">Austria</span></h3>
+    <p class="card-excerpt">Mozart, baroque domes, and a hilltop fortress with the Alps on the horizon.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_austria.webp" alt="">2026</span></span>
+    <span class="pc-postmark">Europe<b>2026</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="europe"
+<a href="#" class="card postcard" data-cat="europe"
    data-photos='["../img/travel/Copenhagen/copenhagen_1.jpeg","../img/travel/Copenhagen/copenhagen_2.jpeg","../img/travel/Copenhagen/copenhagen_3.jpeg"]'
    data-excerpt="Copenhagen is colourful, cosy, and effortlessly cool. The brightly painted townhouses of Nyhavn along the canal, bicycles everywhere, the Little Mermaid by the harbour, and that Danish sense of hygge that makes even a grey day feel warm."
    data-duration="1 day" data-year="2026"
+   data-title="Copenhagen, Denmark"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Europe</span>
-  <h3 class="card-title">Copenhagen, Denmark
-    <img src="../img/flag/flag_of_denmark.webp"
-         alt="Denmark"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Colourful Nyhavn, bicycles everywhere, and a city that turns hygge into a way of life.</p>
-  <div class="card-meta">
-    <span>1 day · 2026</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Europe</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Copenhagen</span><span class="pc-country"><img src="../img/flag/flag_of_denmark.webp" alt="Denmark">Denmark</span></h3>
+    <p class="card-excerpt">Colourful Nyhavn, bicycles everywhere, and a city that turns hygge into a way of life.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_denmark.webp" alt="">2026</span></span>
+    <span class="pc-postmark">Europe<b>2026</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="southeast-asia"
+<a href="#" class="card postcard" data-cat="southeast-asia"
    data-photos='["../img/travel/Hochiminh/hochiminh_1.jpeg","../img/travel/Hochiminh/hochiminh_2.jpeg","../img/travel/Hochiminh/hochiminh_3.jpeg"]'
    data-excerpt="Ho Chi Minh City runs on motorbikes and energy. French colonial landmarks like the Central Post Office, the Independence Palace, the bustling Ben Thanh Market, and street food on every corner — bánh mì, phở, and strong Vietnamese iced coffee. Two days of noise, flavour, and non-stop life."
    data-duration="2 days" data-year="2026"
+   data-title="Ho Chi Minh City, Vietnam"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Southeast Asia</span>
-  <h3 class="card-title">Ho Chi Minh City, Vietnam
-    <img src="../img/flag/flag_of_vietnam.webp"
-         alt="Vietnam"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Motorbikes, colonial landmarks, and street food on every corner — Saigon never slows down.</p>
-  <div class="card-meta">
-    <span>2 days · 2026</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Southeast Asia</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Ho Chi Minh City</span><span class="pc-country"><img src="../img/flag/flag_of_vietnam.webp" alt="Vietnam">Vietnam</span></h3>
+    <p class="card-excerpt">Motorbikes, colonial landmarks, and street food on every corner — Saigon never slows down.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_vietnam.webp" alt="">2026</span></span>
+    <span class="pc-postmark">Southeast Asia<b>2026</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="southeast-asia"
+<a href="#" class="card postcard" data-cat="southeast-asia"
    data-photos='["../img/travel/DaNang/danang_1.jpeg","../img/travel/DaNang/danang_2.jpeg","../img/travel/DaNang/danang_3.jpeg"]'
    data-excerpt="Da Nang balances beach and city perfectly. My Khe Beach stretching along the coast, the Dragon Bridge lit up at night, and the Marble Mountains with their caves and hidden pagodas. Relaxed, modern, and easy to love."
    data-duration="2 days" data-year="2026"
+   data-title="Da Nang, Vietnam"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Southeast Asia</span>
-  <h3 class="card-title">Da Nang, Vietnam
-    <img src="../img/flag/flag_of_vietnam.webp"
-         alt="Vietnam"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Long beaches, the Dragon Bridge at night, and the caves of the Marble Mountains.</p>
-  <div class="card-meta">
-    <span>2 days · 2026</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Southeast Asia</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Da Nang</span><span class="pc-country"><img src="../img/flag/flag_of_vietnam.webp" alt="Vietnam">Vietnam</span></h3>
+    <p class="card-excerpt">Long beaches, the Dragon Bridge at night, and the caves of the Marble Mountains.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_vietnam.webp" alt="">2026</span></span>
+    <span class="pc-postmark">Southeast Asia<b>2026</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="southeast-asia"
+<a href="#" class="card postcard" data-cat="southeast-asia"
    data-photos='["../img/travel/MHS/MHS_1.jpeg","../img/travel/MHS/MHS_2.jpeg","../img/travel/MHS/MHS_3.jpeg","../img/travel/MHS/MHS_4.jpeg","../img/travel/MHS/MHS_5.jpeg","../img/travel/MHS/MHS_6.jpeg","../img/travel/MHS/MHS_7.jpeg"]'
    data-excerpt="Two days in Mae Hong Son felt like a pause from day-to-day work. Ban Rak Thai's lakeside tea village was the kind of place you sit down for ten minutes and stay for two hours. The Pai Bridge offered reminiscence. Pine trees lined the mountain roads and the mountains themselves were soft, hazy, and quietly beautiful from every angle."
    data-duration="2 days" data-year="2026"
+   data-title="Mae Hong Son, Thailand"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Southeast Asia</span>
-  <h3 class="card-title">Mae Hong Son, Thailand 
-    <img src="../img/flag/flag_of_thailand.svg"
-         alt="Thailand"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Lake, bridges, pine trees, and misty mountains. Mae Hong Son slows you down without asking.</p>
-  <div class="card-meta">
-    <span>2 days · 2026</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Southeast Asia</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Mae Hong Son</span><span class="pc-country"><img src="../img/flag/flag_of_thailand.svg" alt="Thailand">Thailand</span></h3>
+    <p class="card-excerpt">Lake, bridges, pine trees, and misty mountains. Mae Hong Son slows you down without asking.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_thailand.svg" alt="">2026</span></span>
+    <span class="pc-postmark">Southeast Asia<b>2026</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="southeast-asia"
+<a href="#" class="card postcard" data-cat="southeast-asia"
    data-photos='["../img/travel/Vientiane/vientiane_1.jpeg","../img/travel/Vientiane/vientiane_2.jpeg","../img/travel/Vientiane/vientiane_3.jpeg","../img/travel/Vientiane/vientiane_4.jpeg","../img/travel/Vientiane/vientiane_5.jpeg"]'
    data-excerpt="PVientiane is a laid-back capital with iconic landmarks like the golden Pha That Luang stupa and the grand Patuxai Victory Monument. A stroll along the Mekong River and let the slow, soulful charm of Laos wash over you."
    data-duration="4 days" data-year="2024"
+   data-title="Vientiane, Laos"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Southeast Asia</span>
-  <h3 class="card-title">Vientiane, Laos
-    <img src="../img/flag/flag_of_laos.svg"
-         alt="Laos"
-         style="display:inline-block; width:0.8em; height:0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Mounuments, golden stupas, and Mekong sunsets in Laos' most charming and unhurried capital.</p>
-  <div class="card-meta">
-    <span>4 days · 2024</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Southeast Asia</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Vientiane</span><span class="pc-country"><img src="../img/flag/flag_of_laos.svg" alt="Laos">Laos</span></h3>
+    <p class="card-excerpt">Mounuments, golden stupas, and Mekong sunsets in Laos' most charming and unhurried capital.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_laos.svg" alt="">2024</span></span>
+    <span class="pc-postmark">Southeast Asia<b>2024</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="southeast-asia"
+<a href="#" class="card postcard" data-cat="southeast-asia"
    data-photos='["../img/travel/Pawai/pawai_1.jpeg","../img/travel/Pawai/pawai_2.jpeg","../img/travel/Pawai/pawai_3.jpeg","../img/travel/Pawai/pawai_4.jpeg","../img/travel/Pawai/pawai_5.jpeg","../img/travel/Pawai/pawai_6.jpeg"]'
    data-excerpt="Pa Wai is a stunning mountain destination just an hour from the border, offering breathtaking panoramic views, crisp fresh air, and lush green scenery. Camp under a full moon, listen to the waterfalls, and explore a mysterious cave — all while leaving your worries behind. If your soul needs a reset, Pa Wai is the place."
    data-duration="2 days" data-year="2023"
+   data-title="Pa Wai, Thailand"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Southeast Asia</span>
-  <h3 class="card-title">Pa Wai, Thailand
-    <img src="../img/flag/flag_of_thailand.svg"
-         alt="Thailand"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Mountains, moonlight, and fresh mountain air come together to calm your soul.</p>
-  <div class="card-meta">
-    <span>2 days · 2023</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Southeast Asia</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Pa Wai</span><span class="pc-country"><img src="../img/flag/flag_of_thailand.svg" alt="Thailand">Thailand</span></h3>
+    <p class="card-excerpt">Mountains, moonlight, and fresh mountain air come together to calm your soul.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_thailand.svg" alt="">2023</span></span>
+    <span class="pc-postmark">Southeast Asia<b>2023</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="southeast-asia"
+<a href="#" class="card postcard" data-cat="southeast-asia"
    data-photos='["../img/travel/Chinland/chinland_1.jpeg","../img/travel/Chinland/chinland_2.jpeg","../img/travel/Chinland/chinland_3.jpeg","../img/travel/Chinland/chinland_4.jpeg","../img/travel/Chinland/chinland_5.jpeg"]'
    data-excerpt="A freezing but exhilarating climb to Wedo Riya — Chin State's highest peak at 10,200 feet — complete with an ocean of clouds, near-whiteout trails, and winds strong enough to knock you over. Between trying on local attire, handling a hunter's rifle, and winding through mountain roads to country songs, the trip was as much about the people and culture as the breathtaking scenery."
    data-duration="3 days" data-year="2019"
+   data-title="Chinland, Myanmar"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Southeast Asia</span>
-  <h3 class="card-title">Chinland, Myanmar
-    <img src="../img/flag/flag_of_myanmar.png"
-         alt="Myanmar"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Freezing winds, ocean of clouds, and 10,200 feet above sea level — Wedo Riya, Chin State's highest peak, was every bit worth the climb.</p>
-  <div class="card-meta">
-    <span>3 days · 2019</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Southeast Asia</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Chinland</span><span class="pc-country"><img src="../img/flag/flag_of_myanmar.png" alt="Myanmar">Myanmar</span></h3>
+    <p class="card-excerpt">Freezing winds, ocean of clouds, and 10,200 feet above sea level — Wedo Riya, Chin State's highest peak, was every bit worth the climb.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_myanmar.png" alt="">2019</span></span>
+    <span class="pc-postmark">Southeast Asia<b>2019</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="southeast-asia"
+<a href="#" class="card postcard" data-cat="southeast-asia"
    data-photos='["../img/travel/Karenni/karenni_1.jpeg","../img/travel/Karenni/karenni_2.jpg","../img/travel/Karenni/karenni_3.jpeg","../img/travel/Karenni/karenni_4.JPG","../img/travel/Karenni/karenni_5.jpeg","../img/travel/Karenni/karenni_6.jpeg"]'
    data-excerpt="Karenni offers a quiet but rewarding mix of culture and nature — from the steep climb to Taung Kwe's Mountain Pagoda overlooking Loikaw, to colorful weaving factories, misty mountain sunrises, a powerful waterfall, and a graceful cathedral that stills the mind. A place that rewards those willing to wake up early and wander slowly."
    data-duration="3 days" data-year="2019"
+   data-title="Karenni, Myanmar"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Southeast Asia</span>
-  <h3 class="card-title">Karenni, Myanmar 
-    <img src="../img/flag/flag_of_myanmar.png"
-         alt="Myanmar"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">From the Mountain Pagoda to misty sunrise ranges, colorful looms, and a cathedral that quiets the soul — Karenni is a quiet gem worth every early morning.</p>
-  <div class="card-meta">
-    <span>3 days · 2019</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Southeast Asia</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Karenni</span><span class="pc-country"><img src="../img/flag/flag_of_myanmar.png" alt="Myanmar">Myanmar</span></h3>
+    <p class="card-excerpt">From the Mountain Pagoda to misty sunrise ranges, colorful looms, and a cathedral that quiets the soul — Karenni is a quiet gem worth every early morning.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_myanmar.png" alt="">2019</span></span>
+    <span class="pc-postmark">Southeast Asia<b>2019</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="southeast-asia"
+<a href="#" class="card postcard" data-cat="southeast-asia"
    data-photos='["../img/travel/Mogok/mogok_1.jpeg","../img/travel/Mogok/mogok_2.jpeg","../img/travel/Mogok/mogok_3.jpeg","../img/travel/Mogok/mogok_4.jpeg","../img/travel/Mogok/mogok_5.jpeg"]'
    data-excerpt="Mogok, Myanmar's legendary Valley of Rubies, is a hidden gem that captivates with its breathtaking mountain scenery, cascading waterfalls, and rich local flavours. Nestled high among rolling hills and misty peaks, the journey itself is a feast for the eyes. "
    data-duration="3 days" data-year="2019"
+   data-title="Mogok, Myanmar"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Southeast Asia</span>
-  <h3 class="card-title">Mogok, Myanmar
-    <img src="../img/flag/flag_of_myanmar.png"
-         alt="Myanmar"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Mountains, roaring waterfalls, and hearty local flavours in Myanmar's legendary Valley of Rubies.</p>
-  <div class="card-meta">
-    <span>3 days · 2019</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Southeast Asia</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Mogok</span><span class="pc-country"><img src="../img/flag/flag_of_myanmar.png" alt="Myanmar">Myanmar</span></h3>
+    <p class="card-excerpt">Mountains, roaring waterfalls, and hearty local flavours in Myanmar's legendary Valley of Rubies.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_myanmar.png" alt="">2019</span></span>
+    <span class="pc-postmark">Southeast Asia<b>2019</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="southeast-asia"
+<a href="#" class="card postcard" data-cat="southeast-asia"
    data-photos='["../img/travel/Inwa/inwa_1.jpeg","../img/travel/Inwa/inwa_2.jpeg","../img/travel/Inwa/inwa_3.jpeg","../img/travel/Inwa/inwa_4.jpeg","../img/travel/Inwa/inwa_5.jpeg"]'
    data-excerpt="Inwa is an ancient Myanmar capital where history comes alive through crumbling ruins and timeless landmarks. Ride a horse cart through dusty pathways, the elegant Maha Aungmye Bonzan Monastery, and the stunning teak Bagaya Monastery — a journey back in time like no other."
    data-duration="1 day" data-year="2019"
+   data-title="Inwa, Myanmar"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Southeast Asia</span>
-  <h3 class="card-title">Inwa, Myanmar
-    <img src="../img/flag/flag_of_myanmar.png"
-         alt="Myanmar"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Ancient buildings and monasteries whisper tales of a forgotten kingdom.</p>
-  <div class="card-meta">
-    <span>1 day · 2019</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Southeast Asia</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Inwa</span><span class="pc-country"><img src="../img/flag/flag_of_myanmar.png" alt="Myanmar">Myanmar</span></h3>
+    <p class="card-excerpt">Ancient buildings and monasteries whisper tales of a forgotten kingdom.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_myanmar.png" alt="">2019</span></span>
+    <span class="pc-postmark">Southeast Asia<b>2019</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="southeast-asia"
+<a href="#" class="card postcard" data-cat="southeast-asia"
    data-photos='["../img/travel/Bagan/bagan_1.jpeg","../img/travel/Bagan/bagan_2.jpeg","../img/travel/Bagan/bagan_3.jpeg","../img/travel/Bagan/bagan_4.jpeg","../img/travel/Bagan/bagan_5.jpeg"]'
    data-excerpt="Bagan is a land of wonder — countless ancient temples and pagodas rising through the mist, stunning at sunrise and sunset alike. Beyond the archaeology, its acacia boulevards, intricate marionette culture, and ingeniously engineered temple interiors make it a place that speaks as much to the soul as to history."
    data-duration="3 days" data-year="2019"
+   data-title="Bagan, Myanmar"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Southeast Asia</span>
-  <h3 class="card-title">Bagan, Myanmar
-    <img src="../img/flag/flag_of_myanmar.png"
-         alt="Myanmar"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Endless pagodas, misty horizons, and centuries of history — Bagan is the kind of place that humbles you with every glance.</p>
-  <div class="card-meta">
-    <span>3 days · 2019</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Southeast Asia</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Bagan</span><span class="pc-country"><img src="../img/flag/flag_of_myanmar.png" alt="Myanmar">Myanmar</span></h3>
+    <p class="card-excerpt">Endless pagodas, misty horizons, and centuries of history — Bagan is the kind of place that humbles you with every glance.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_myanmar.png" alt="">2019</span></span>
+    <span class="pc-postmark">Southeast Asia<b>2019</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="southeast-asia"
+<a href="#" class="card postcard" data-cat="southeast-asia"
    data-photos='["../img/travel/Ngwesaung/ngwesaung_1.jpeg","../img/travel/Ngwesaung/ngwesaung_2.jpg","../img/travel/Ngwesaung/ngwesaung_3.jpeg","../img/travel/Ngwesaung/ngwesaung_4.jpeg","../img/travel/Ngwesaung/ngwesaung_5.jpeg","../img/travel/Ngwesaung/ngwesaung_6.JPG"]'
    data-excerpt="Ngwe Saung is a stunning coastal getaway where white sandy beaches meet the shimmering sea, offering a perfect blend of relaxation and adventure. Stroll along the shore to the charming lighthouse, soak in the breathtaking ocean views, and dive beneath the crystal-clear waters to discover a vibrant underwater world through snorkelling."
    data-duration="4 days" data-year="2019"
+   data-title="Ngwesaung, Myanmar"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Southeast Asia</span>
-  <h3 class="card-title">Ngwesaung, Myanmar
-    <img src="../img/flag/flag_of_myanmar.png"
-         alt="Myanmar"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Beach, sea, and snorkelling paradise where the lighthouse guides you to pure coastal bliss.</p>
-  <div class="card-meta">
-    <span>4 days · 2019</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Southeast Asia</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Ngwesaung</span><span class="pc-country"><img src="../img/flag/flag_of_myanmar.png" alt="Myanmar">Myanmar</span></h3>
+    <p class="card-excerpt">Beach, sea, and snorkelling paradise where the lighthouse guides you to pure coastal bliss.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_myanmar.png" alt="">2019</span></span>
+    <span class="pc-postmark">Southeast Asia<b>2019</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="southeast-asia"
+<a href="#" class="card postcard" data-cat="southeast-asia"
    data-photos='["../img/travel/Kalaw/kalaw_1.jpg","../img/travel/Kalaw/kalaw_2.jpg","../img/travel/Kalaw/kalaw_3.jpeg","../img/travel/Kalaw/kalaw_4.jpeg","../img/travel/Kalaw/kalaw_5.jpeg","../img/travel/Kalaw/kalaw_6.JPG","../img/travel/Kalaw/kalaw_7.JPG","../img/travel/Kalaw/kalaw_8.JPG"]'
    data-excerpt="A hike to a misty viewpoint, a hidden café with exceptional coffee, a cool dip under a waterfall, a eucalyptus-lined boulevard, and a cave glittering with golden Buddha statues. Each stop earned its reward — whether through sweat, a long search, or simply the courage to go deeper."
    data-duration="3 days" data-year="2017"
+   data-title="Kalaw, Myanmar"
    onclick="openLightbox(event, this)">
-  <span class="card-category">Southeast Asia</span>
-  <h3 class="card-title">Kalaw, Myanmar
-    <img src="../img/flag/flag_of_myanmar.png"
-         alt="Myanmar"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">From a misty viewpoint to a hidden café, a waterfall dip, a eucalyptus boulevard, and a glittering Buddha cave.</p>
-  <div class="card-meta">
-    <span>3 days · 2017</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">Southeast Asia</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Kalaw</span><span class="pc-country"><img src="../img/flag/flag_of_myanmar.png" alt="Myanmar">Myanmar</span></h3>
+    <p class="card-excerpt">From a misty viewpoint to a hidden café, a waterfall dip, a eucalyptus boulevard, and a glittering Buddha cave.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_myanmar.png" alt="">2017</span></span>
+    <span class="pc-postmark">Southeast Asia<b>2017</b></span>
   </div>
 </a>
 
-<a href="#" class="card" data-cat="east-asia"
+<a href="#" class="card postcard" data-cat="east-asia"
    data-photos='["../img/travel/Tengchong/tengchong_1.JPG","../img/travel/Tengchong/tengchong_2.JPG","../img/travel/Tengchong/tengchong_3.JPG","../img/travel/Tengchong/tengchong_4.JPG"]'
    data-excerpt="Tengchong is a charming border town in Yunnan province where dramatic volcanic landscapes, rich historical monuments, and stunning waterfalls come together in perfect harmony. Whether exploring its cultural landmarks or chasing waterfalls through lush greenery."
    data-duration="3 days" data-year="2016"
+   data-title="Tengchong, China"
    onclick="openLightbox(event, this)">
-  <span class="card-category">East Asia</span>
-  <h3 class="card-title">Tengchong, China
-    <img src="../img/flag/flag_of_china.webp"
-         alt="China"
-         style="display:inline-block; width:0.8em; height: 0.6em; object-fit:cover; 
-         border-radius:3px; vertical-align:middle; margin-left:0.25em;">
-  </h3>
-  <p class="card-excerpt">Landscapes, timeless monuments, and cascading waterfalls in one of Yunnan's most captivating hidden gems.</p>
-  <div class="card-meta">
-    <span>3 days · 2016</span>
-    <span class="card-arrow">
-      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-      </svg>
-    </span>
+  <div class="pc-front">
+    <span class="card-category">East Asia</span>
+    <p class="pc-greet">Greetings from</p>
+    <h3 class="card-title"><span class="pc-city">Tengchong</span><span class="pc-country"><img src="../img/flag/flag_of_china.webp" alt="China">China</span></h3>
+    <p class="card-excerpt">Landscapes, timeless monuments, and cascading waterfalls in one of Yunnan's most captivating hidden gems.</p>
+  </div>
+  <div class="pc-back" aria-hidden="true">
+    <span class="pc-stamp"><span><img src="../img/flag/flag_of_china.webp" alt="">2016</span></span>
+    <span class="pc-postmark">East Asia<b>2016</b></span>
   </div>
 </a>
 
@@ -698,7 +578,7 @@
     lbPhotos = JSON.parse(card.dataset.photos || '[]');
     lbIdx = 0;
     document.getElementById('lbCat').textContent   = card.querySelector('.card-category').textContent;
-    document.getElementById('lbTitle').textContent = card.querySelector('.card-title').textContent;
+    document.getElementById('lbTitle').textContent = card.dataset.title || card.querySelector('.card-title').textContent;
     document.getElementById('lbExcerpt').textContent = card.dataset.excerpt || '';
     document.getElementById('lbDuration').textContent = card.dataset.duration || '';
     document.getElementById('lbYear').textContent  = card.dataset.year || '';
@@ -735,7 +615,7 @@
     btn.classList.add('active');
     closeLightbox();
     document.querySelectorAll('.card').forEach(card => {
-      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'flex' : 'none';
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? '' : 'none';
     });
   }
 
@@ -751,7 +631,7 @@
     closeLightbox();
     document.querySelectorAll('.card').forEach(card => {
       const flag = card.querySelector('.card-title img');
-      card.style.display = (flag && flag.alt === country) ? 'flex' : 'none';
+      card.style.display = (flag && flag.alt === country) ? '' : 'none';
     });
     document.getElementById('cards').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }

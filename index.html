@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="img/Thura_Logo.png" />
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="page-home" data-page="home">
 
   <!-- ─── Header ─────────────────────────── -->
   <header>
@@ -26,61 +26,96 @@
     </nav>
   </header>
 
-  <!-- ─── Hero ───────────────────────────── -->
-  <section class="hero">
-    <div class="container hero-inner">
-      <div>
-        <p class="hero-tag fade-up">Personal blog</p>
-        <h1 class="fade-up">
-          Words,<br>
-          <em>Worlds</em>
-        </h1>
-        <p class="hero-desc fade-up">
-          A space for books I've devoured, music I can't stop playing,
-          places that changed me, and films that stayed with me.
-        </p>
+  <!-- ─── Cover: four issues that take turns ─────── -->
+  <section class="cover scene" aria-label="Featured stories">
+
+    <!-- Issue 01: edit the kicker, headline and link here -->
+    <div class="issue scene--travel" data-kicker="Travel" data-headline="Two months by the Weser, and how Bremen started to feel like home" data-href="pages/travel.html">
+    <div class="scene-layer scene-bg" aria-hidden="true"><svg viewBox="0 0 680 620" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-travel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46607c"/><stop offset=".7" stop-color="#9fb0bf"/></linearGradient></defs><rect width="680" height="620" fill="url(#g-travel)"/><circle cx="170" cy="250" r="56" fill="#f2c879" opacity=".55"/><ellipse cx="420" cy="300" rx="300" ry="40" fill="#dfe6ec" opacity=".25"/></svg></div>
+    <div class="scene-title" aria-hidden="true">Thurahtoo</div>
+    <div class="scene-layer scene-fg" aria-hidden="true"><svg viewBox="0 0 680 620" preserveAspectRatio="xMaxYMax meet"><path fill="#1f2a36" d="M300 620V330l35-48 35 48v-24l48-70 48 70v40l30-40 30 40V220l45-70 45 70v90l30-36 30 36v310z"/><g fill="#f2c879"><rect x="328" y="350" width="8" height="12"/><rect x="408" y="300" width="8" height="12"/><rect x="430" y="300" width="8" height="12"/><rect x="555" y="240" width="8" height="12"/><rect x="580" y="280" width="8" height="12"/><rect x="645" y="320" width="8" height="12"/></g><g fill="none" stroke="#1f2a36" stroke-width="5" stroke-linecap="round"><circle cx="210" cy="560" r="26"/><circle cx="290" cy="560" r="26"/><path d="M210 560l30-46h44l6 46M240 514l-8-14h-14M284 514l-6-12h18"/></g></svg></div>
+    </div>
+
+    <!-- Issue 02: edit the kicker, headline and link here -->
+    <div class="issue scene--music" data-kicker="Music" data-headline="To the Mountains: a quiet song about leaving everything behind" data-href="pages/music.html">
+    <div class="scene-layer scene-bg" aria-hidden="true"><svg viewBox="0 0 680 620" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-music" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c3556"/><stop offset=".55" stop-color="#c8735e"/><stop offset="1" stop-color="#e9b07c"/></linearGradient></defs><rect width="680" height="620" fill="url(#g-music)"/></svg></div>
+    <div class="scene-title" aria-hidden="true">Thurahtoo</div>
+    <div class="scene-layer scene-fg" aria-hidden="true"><svg viewBox="0 0 680 620" preserveAspectRatio="xMaxYMax meet"><g class="spin"><circle cx="490" cy="300" r="150" fill="#1b1418"/><g fill="none" stroke="#3a2a32" stroke-width="1.5"><circle cx="490" cy="300" r="135"/><circle cx="490" cy="300" r="118"/><circle cx="490" cy="300" r="100"/><circle cx="490" cy="300" r="82"/></g><path d="M400 240a110 110 0 0 1 60-50" stroke="#fff" stroke-opacity=".18" stroke-width="10" fill="none"/><circle cx="490" cy="300" r="46" fill="#ffb38a"/><text x="490" y="296" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="10" font-weight="600" fill="#5c3556">TO THE</text><text x="490" y="310" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="10" font-weight="600" fill="#5c3556">MOUNTAINS</text><circle cx="490" cy="300" r="4" fill="#1b1418"/></g><path d="M0 470L120 400 220 450 340 370 460 440 560 390 680 440V620H0z" fill="#7a4057"/><path d="M0 540L150 480 300 520 450 470 600 520 680 500V620H0z" fill="#3e2233"/></svg></div>
+    </div>
+
+    <!-- Issue 03: edit the kicker, headline and link here -->
+    <div class="issue scene--movies" data-kicker="Movies" data-headline="Of all the gin joints: why Casablanca still breaks my heart" data-href="pages/movies.html">
+    <div class="scene-layer scene-bg" aria-hidden="true"><svg viewBox="0 0 680 620" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-movies" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1c1e"/><stop offset="1" stop-color="#24423f"/></linearGradient><linearGradient id="g-beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe6a8" stop-opacity=".6"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></linearGradient></defs><rect width="680" height="620" fill="url(#g-movies)"/><path d="M0 130L680 40V420L0 170z" fill="url(#g-beam)"/></svg></div>
+    <div class="scene-title" aria-hidden="true">Thurahtoo</div>
+    <div class="scene-layer scene-fg" aria-hidden="true"><svg viewBox="0 0 680 620" preserveAspectRatio="xMaxYMax meet"><g fill="#081112"><path d="M560 620V430q0-50 34-70l10-18q-34-8-34-50 0-38 30-50l-50-4q8-18 56-18 48 0 56 18l-50 4q30 12 30 50 0 42-34 50l10 18q34 20 34 70v190z"/><path d="M380 620V450q0-46 40-64-26-16-26-56 0-46 42-56 44 6 46 54 4 44-26 58 40 18 40 64v170z"/><path d="M398 300q30-34 70-10-10-30-34-34-30 4-36 44z"/></g></svg></div>
+    </div>
+
+    <!-- Issue 04: edit the kicker, headline and link here -->
+    <div class="issue scene--books" data-kicker="Books" data-headline="984 pages of Musashi, and what they taught me about patience" data-href="pages/books.html">
+    <div class="scene-layer scene-bg" aria-hidden="true"><svg viewBox="0 0 680 620" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-books" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4a3c"/><stop offset="1" stop-color="#a9b48a"/></linearGradient></defs><rect width="680" height="620" fill="url(#g-books)"/><g fill="#4d6a55" opacity=".6"><path d="M60 620V300l20-60 20 60v320zM160 620V340l16-50 16 50v280zM640 620V280l18-56 18 56v340z"/></g><rect y="380" width="680" height="90" fill="#dfe3cc" opacity=".25"/></svg></div>
+    <div class="scene-title" aria-hidden="true">Thurahtoo</div>
+    <div class="scene-layer scene-fg" aria-hidden="true"><svg viewBox="0 0 680 620" preserveAspectRatio="xMaxYMax meet"><g stroke="#13201a" stroke-width="2"><rect x="380" y="560" width="260" height="60" fill="#5e2f22"/><rect x="400" y="505" width="220" height="55" fill="#c58a3a"/><rect x="392" y="455" width="236" height="50" fill="#2e4a3a"/><rect x="415" y="400" width="200" height="55" fill="#8a3b2a"/><rect x="405" y="350" width="214" height="50" fill="#d9c79a"/><rect x="425" y="300" width="180" height="50" fill="#3d5f6b"/><rect x="415" y="255" width="196" height="45" fill="#b4552f"/><rect x="435" y="210" width="160" height="45" fill="#20342b"/></g><text x="510" y="380" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="16" fill="#3a2418">Musashi</text><text x="515" y="586" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-size="15" fill="#f3e3c8">Babel</text><g fill="#13201a"><circle cx="512" cy="168" r="9"/><path d="M498 210q2-30 14-32 14 2 16 32z"/><rect x="482" y="196" width="18" height="12" fill="#f3e3c8" stroke="#13201a" stroke-width="1.5"/></g></svg></div>
+    </div>
+
+    <div class="scene-shade"></div>
+    <div class="container cover-inner">
+      <div class="cover-text">
+        <p class="cover-kicker"></p>
+        <h1 class="cover-headline"></h1>
+        <a class="cover-link" href="#">Read the story →</a>
       </div>
-      <div class="hero-number" aria-hidden="true">TH</div>
+      <div class="cover-nav">
+        <p class="cover-no"></p>
+        <div class="cover-dots"></div>
+      </div>
     </div>
   </section>
 
-  <!-- ─── Books Preview ──────────────────── -->
-  <section class="section">
+  <!-- ─── Books ─── (filled automatically from pages/books.html) -->
+  <section class="home-sec home-sec--books">
     <div class="container">
-      <p class="section-label">Latest reads</p>
-      <h2 class="section-title">Books</h2>
-      <!-- Filled automatically from pages/books.html -->
-      <div class="cards-grid" data-source="pages/books.html" data-kind="books"></div>
+      <div class="sec-head">
+        <h2 class="sec-title">Books</h2>
+        <a class="sec-more" href="pages/books.html">All books →</a>
+      </div>
+      <p class="sec-sub">Latest reads</p>
+      <div class="book-list" data-source="pages/books.html" data-kind="books"></div>
     </div>
   </section>
 
-  <!-- ─── Music Preview ──────────────────── -->
-  <section class="section">
+  <!-- ─── Music ─── (filled automatically from pages/music.html) -->
+  <section class="home-sec home-sec--music">
     <div class="container">
-      <p class="section-label">On repeat</p>
-      <h2 class="section-title">Music</h2>
-      <!-- Filled automatically from pages/music.html -->
-      <div class="cards-grid" data-source="pages/music.html" data-kind="music"></div>
+      <div class="sec-head">
+        <h2 class="sec-title">Music</h2>
+        <a class="sec-more" href="pages/music.html">All tracks →</a>
+      </div>
+      <p class="sec-sub">On repeat</p>
+      <div class="cards-grid tracklist" data-source="pages/music.html" data-kind="music"></div>
     </div>
   </section>
 
-  <!-- ─── Travel Preview ─────────────────── -->
-  <section class="section">
+  <!-- ─── Travel ─── (filled automatically from pages/travel.html) -->
+  <section class="home-sec home-sec--travel">
     <div class="container">
-      <p class="section-label">Places I've been</p>
-      <h2 class="section-title">Travel</h2>
-      <!-- Filled automatically from pages/travel.html -->
-      <div class="cards-grid" data-source="pages/travel.html" data-kind="travel"></div>
+      <div class="sec-head">
+        <h2 class="sec-title">Travel</h2>
+        <a class="sec-more" href="pages/travel.html">All postcards →</a>
+      </div>
+      <p class="sec-sub">Places I've been</p>
+      <div class="cards-grid postcards" data-source="pages/travel.html" data-kind="travel"></div>
     </div>
   </section>
 
-  <!-- ─── Movies Preview ─────────────────── -->
-  <section class="section">
+  <!-- ─── Movies ─── (filled automatically from pages/movies.html) -->
+  <section class="home-sec home-sec--movies">
     <div class="container">
-      <p class="section-label">On screen</p>
-      <h2 class="section-title">Movies</h2>
-      <!-- Filled automatically from pages/movies.html -->
-      <div class="cards-grid" data-source="pages/movies.html" data-kind="movies"></div>
+      <div class="sec-head">
+        <h2 class="sec-title">Movies</h2>
+        <a class="sec-more" href="pages/movies.html">All films →</a>
+      </div>
+      <p class="sec-sub">On screen</p>
+      <div class="cards-grid tickets" data-source="pages/movies.html" data-kind="movies"></div>
     </div>
   </section>
 

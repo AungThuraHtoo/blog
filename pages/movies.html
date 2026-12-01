@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="../img/Thura_Logo.png" />
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="page-movies" data-page="movies">
 
   <header>
     <nav class="container">
@@ -25,10 +25,15 @@
     </nav>
   </header>
 
-  <div class="page-hero">
+  <!-- ─── Banner: drawn scene with the giant title ─── -->
+  <div class="page-hero scene scene--movies">
+    <div class="scene-layer scene-bg" aria-hidden="true"><svg viewBox="0 0 680 620" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-movies" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1c1e"/><stop offset="1" stop-color="#24423f"/></linearGradient><linearGradient id="g-beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe6a8" stop-opacity=".6"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></linearGradient></defs><rect width="680" height="620" fill="url(#g-movies)"/><path d="M0 130L680 40V420L0 170z" fill="url(#g-beam)"/></svg></div>
+    <h1 class="scene-title">Movies</h1>
+    <div class="scene-layer scene-fg" aria-hidden="true"><svg viewBox="0 0 680 620" preserveAspectRatio="xMaxYMax meet"><g fill="#081112"><path d="M560 620V430q0-50 34-70l10-18q-34-8-34-50 0-38 30-50l-50-4q8-18 56-18 48 0 56 18l-50 4q30 12 30 50 0 42-34 50l10 18q34 20 34 70v190z"/><path d="M380 620V450q0-46 40-64-26-16-26-56 0-46 42-56 44 6 46 54 4 44-26 58 40 18 40 64v170z"/><path d="M398 300q30-34 70-10-10-30-34-34-30 4-36 44z"/></g></svg></div>
+    <div class="scene-shade"></div>
     <div class="container page-hero-inner">
-      <h1>Movies</h1>
       <p>Films that got under my skin, changed how I see, or simply made two hours feel like a gift.</p>
+      <span class="page-hero-info"></span>
     </div>
   </div>
 
@@ -47,7 +52,7 @@
         <button class="cat-btn" onclick="filterCards(this, 'series')">Series</button>
       </div>
 
-      <div class="cards-grid" id="cards">
+      <div class="cards-grid tickets" id="cards">
 
         <a href="#" class="card" data-cat="drama">
           <span class="card-category">Drama</span>
@@ -347,7 +352,7 @@
       btn.classList.add('active');
       document.querySelectorAll('.card').forEach(card => {
         const show = cat === 'all' || card.dataset.cat === cat;
-        card.style.display = show ? 'flex' : 'none';
+        card.style.display = show ? '' : 'none';
       });
     }
   </script>

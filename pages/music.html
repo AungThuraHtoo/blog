@@ -8,7 +8,7 @@
   <link rel="icon" type="image/png" href="../img/Thura_Logo.png" />
   <link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
+<body class="page-music" data-page="music">
 
   <header>
     <nav class="container">
@@ -25,10 +25,15 @@
     </nav>
   </header>
 
-  <div class="page-hero">
+  <!-- ─── Banner: drawn scene with the giant title ─── -->
+  <div class="page-hero scene scene--music">
+    <div class="scene-layer scene-bg" aria-hidden="true"><svg viewBox="0 0 680 620" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g-music" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c3556"/><stop offset=".55" stop-color="#c8735e"/><stop offset="1" stop-color="#e9b07c"/></linearGradient></defs><rect width="680" height="620" fill="url(#g-music)"/></svg></div>
+    <h1 class="scene-title">Music</h1>
+    <div class="scene-layer scene-fg" aria-hidden="true"><svg viewBox="0 0 680 620" preserveAspectRatio="xMaxYMax meet"><g class="spin"><circle cx="490" cy="300" r="150" fill="#1b1418"/><g fill="none" stroke="#3a2a32" stroke-width="1.5"><circle cx="490" cy="300" r="135"/><circle cx="490" cy="300" r="118"/><circle cx="490" cy="300" r="100"/><circle cx="490" cy="300" r="82"/></g><path d="M400 240a110 110 0 0 1 60-50" stroke="#fff" stroke-opacity=".18" stroke-width="10" fill="none"/><circle cx="490" cy="300" r="46" fill="#ffb38a"/><text x="490" y="296" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="10" font-weight="600" fill="#5c3556">TO THE</text><text x="490" y="310" text-anchor="middle" font-family="Work Sans, sans-serif" font-size="10" font-weight="600" fill="#5c3556">MOUNTAINS</text><circle cx="490" cy="300" r="4" fill="#1b1418"/></g><path d="M0 470L120 400 220 450 340 370 460 440 560 390 680 440V620H0z" fill="#7a4057"/><path d="M0 540L150 480 300 520 450 470 600 520 680 500V620H0z" fill="#3e2233"/></svg></div>
+    <div class="scene-shade"></div>
     <div class="container page-hero-inner">
-      <h1>Music</h1>
       <p>Albums and artists that have soundtracked chapters of my life. Some stayed. All mattered.</p>
+      <span class="page-hero-info"></span>
     </div>
   </div>
 
@@ -42,7 +47,7 @@
         <button class="cat-btn" onclick="filterCards(this, 'rock')">Rock</button>
       </div>
 
-      <div class="cards-grid" id="cards">
+      <div class="cards-grid tracklist" id="cards">
 
         <a href="#" class="card" data-cat="folk">
           <span class="card-category">Folk</span>
@@ -188,7 +193,7 @@
       btn.classList.add('active');
       document.querySelectorAll('.card').forEach(card => {
         const show = cat === 'all' || card.dataset.cat === cat;
-        card.style.display = show ? 'flex' : 'none';
+        card.style.display = show ? '' : 'none';
       });
     }
   </script>
